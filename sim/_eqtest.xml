@@ -1,0 +1,9 @@
+<mujoco>
+<worldbody>
+<body name="a"><joint name="ja" type="slide" axis="1 0 0"/><geom size="0.1"/></body>
+<body name="b"><joint name="jb" type="hinge" axis="0 0 1"/><geom size="0.1"/></body>
+</worldbody>
+<equality>
+<joint joint1="jb" joint2="ja"><poly coef="0 17.45"/></joint>
+</equality>
+</mujoco>

@@ -1,0 +1,9 @@
+{
+ "n_in": 28,
+ "n_out": 22,
+ "width": 128,
+ "activation": "relu",
+ "steps": 20000,
+ "train_samples": 14310,
+ "val_samples": 3606
+}

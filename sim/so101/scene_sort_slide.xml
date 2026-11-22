@@ -1,0 +1,72 @@
+<mujoco model="so101_sort">
+  <include file="so101_slide.xml" />
+
+  <visual>
+    <headlight diffuse="0.5 0.5 0.5" ambient="0.35 0.35 0.35" specular="0.05 0.05 0.05" />
+    <global azimuth="150" elevation="-18" />
+    <quality shadowsize="2048" />
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.4 0.45" rgb2="0.05 0.05 0.06"
+             width="512" height="3072" />
+    <texture type="2d" name="desk" builtin="flat" rgb1="0.12 0.12 0.13" width="512" height="512" />
+    <material name="desk" texture="desk" rgba="0.16 0.16 0.17 1" reflectance="0.05" />
+    <material name="bin_mat" rgba="0.30 0.30 0.32 1" />
+    <material name="mat_red" rgba="0.72 0.13 0.13 1" />
+    <material name="mat_green" rgba="0.10 0.62 0.16 1" />
+    <material name="mat_blue" rgba="0.13 0.27 0.76 1" />
+  </asset>
+
+  <worldbody>
+    <light pos="0.2 -0.3 1.2" dir="0 0.25 -1" directional="true" diffuse="0.7 0.7 0.7" />
+    <light pos="-0.4 -0.6 0.8" dir="0.4 0.6 -1" directional="true" diffuse="0.25 0.25 0.28" />
+
+    <!-- 桌面：顶面正好在 z=0，与真机底座同高 -->
+    <geom name="table" type="box" pos="0.15 -0.15 -0.02"
+          size="0.45 0.45 0.02" material="desk" friction="0.9 0.02 0.001" />
+
+    <!-- red 分类盒 -->
+    <geom name="bin_red_floor" type="box" pos="0.1500 -0.235 0.0025" size="0.0350 0.0350 0.0025" material="mat_red" friction="0.9 0.02 0.001" />
+    <geom type="box" pos="0.1175 -0.235 0.0175" size="0.0025 0.0350 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.1825 -0.235 0.0175" size="0.0025 0.0350 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.1500 -0.2675 0.0175" size="0.0350 0.0025 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.1500 -0.2025 0.0175" size="0.0350 0.0025 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+
+    <!-- green 分类盒 -->
+    <geom name="bin_green_floor" type="box" pos="0.2250 -0.235 0.0025" size="0.0350 0.0350 0.0025" material="mat_green" friction="0.9 0.02 0.001" />
+    <geom type="box" pos="0.1925 -0.235 0.0175" size="0.0025 0.0350 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.2575 -0.235 0.0175" size="0.0025 0.0350 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.2250 -0.2675 0.0175" size="0.0350 0.0025 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.2250 -0.2025 0.0175" size="0.0350 0.0025 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+
+    <!-- blue 分类盒 -->
+    <geom name="bin_blue_floor" type="box" pos="0.3000 -0.235 0.0025" size="0.0350 0.0350 0.0025" material="mat_blue" friction="0.9 0.02 0.001" />
+    <geom type="box" pos="0.2675 -0.235 0.0175" size="0.0025 0.0350 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.3325 -0.235 0.0175" size="0.0025 0.0350 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.3000 -0.2675 0.0175" size="0.0350 0.0025 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+    <geom type="box" pos="0.3000 -0.2025 0.0175" size="0.0350 0.0025 0.0125" material="bin_mat" friction="0.8 0.02 0.001" />
+
+    <body name="block_red" pos="0.1300 -0.06 0.015">
+      <freejoint name="block_red_free" />
+      <geom name="block_red_geom" type="box" size="0.015 0.015 0.015"
+            material="mat_red" friction="1.2 0.05 0.001" mass="0.03"
+            condim="4" solref="0.004 1" />
+    </body>
+    <body name="block_green" pos="0.2200 -0.06 0.015">
+      <freejoint name="block_green_free" />
+      <geom name="block_green_geom" type="box" size="0.015 0.015 0.015"
+            material="mat_green" friction="1.2 0.05 0.001" mass="0.03"
+            condim="4" solref="0.004 1" />
+    </body>
+    <body name="block_blue" pos="0.3100 -0.06 0.015">
+      <freejoint name="block_blue_free" />
+      <geom name="block_blue_geom" type="box" size="0.015 0.015 0.015"
+            material="mat_blue" friction="1.2 0.05 0.001" mass="0.03"
+            condim="4" solref="0.004 1" />
+    </body>
+    <!-- 斜俯视：物块、分类盒、机械臂同时在画面内 -->
+    <camera name="front" pos="0.115 -0.575 0.355"
+            xyaxes="0.980155 -0.198234 0.000000 0.109285 0.540354 0.834311" fovy="58" />
+  </worldbody>
+</mujoco>

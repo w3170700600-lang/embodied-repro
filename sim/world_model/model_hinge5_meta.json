@@ -1,0 +1,11 @@
+{
+ "n_in": 24,
+ "n_out": 18,
+ "width": 512,
+ "steps": 120000,
+ "train_samples": 133033,
+ "val_samples": 33143,
+ "state_dim": 18,
+ "action_dim": 6,
+ "dt": 0.004
+}

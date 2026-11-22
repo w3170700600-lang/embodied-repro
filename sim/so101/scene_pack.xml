@@ -1,0 +1,50 @@
+<mujoco model="pack">
+  <!-- 密集堆叠场景：4 块方块 2×2 紧邻（间距 8mm），爪指必须插进缝隙才能抓。
+       与 scene_stack 的区别：那里方块彼此远离，抓一块不会影响别的；
+       这里邻居就在爪指旁边，稍微偏一点就会推走/带倒，是真正的接触连锁问题。 -->
+  <include file="so101_official_nocam.xml"/>
+
+  <visual>
+    <global offwidth="1024" offheight="1024"/>
+  </visual>
+
+  <asset>
+    <material name="desk" rgba="0.16 0.16 0.17 1"/>
+    <material name="mat_red" rgba="0.72 0.13 0.13 1"/>
+    <material name="mat_green" rgba="0.1 0.62 0.16 1"/>
+    <material name="mat_blue" rgba="0.13 0.27 0.76 1"/>
+    <material name="mat_yellow" rgba="0.85 0.72 0.10 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="fill_light" pos="0.6 -0.9 0.9" dir="-0.3 0.55 -0.8" type="directional" diffuse="0.55 0.55 0.55"/>
+    <light pos="0.2 -0.3 1.2" dir="0 0.242536 -0.970143" type="directional" diffuse="0.7 0.7 0.7"/>
+
+    <geom name="table" size="0.45 0.45 0.02" pos="0.15 -0.15 -0.02" type="box"
+          friction="0.05 0.02 0.001" material="desk"/>
+
+    <body name="pk0" pos="0.243 -0.149 0.015">
+      <joint name="pk0_free" type="free"/>
+      <geom name="pk0_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_red"/>
+    </body>
+    <body name="pk1" pos="0.281 -0.149 0.015">
+      <joint name="pk1_free" type="free"/>
+      <geom name="pk1_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_green"/>
+    </body>
+    <body name="pk2" pos="0.243 -0.111 0.015">
+      <joint name="pk2_free" type="free"/>
+      <geom name="pk2_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_blue"/>
+    </body>
+    <body name="pk3" pos="0.281 -0.111 0.015">
+      <joint name="pk3_free" type="free"/>
+      <geom name="pk3_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_yellow"/>
+    </body>
+
+    <camera name="top" pos="0.24 -0.15 0.55" fovy="45"/>
+    <camera name="front" quat="0.876328 0.471303 -0.0471823 -0.0877295" pos="0.115 -0.575 0.355" fovy="58"/>
+  </worldbody>
+</mujoco>

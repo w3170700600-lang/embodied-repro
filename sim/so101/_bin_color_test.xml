@@ -1,0 +1,61 @@
+<mujoco model="sort_official">
+  <!-- 官方 Menagerie SO-101：臂 + hinge 夹爪 + 手搓爪面碰撞 + kp998/forcerange±2.94 -->
+  <include file="so101_official_nocam.xml"/>
+
+  <asset>
+    <material name="desk" rgba="0.16 0.16 0.17 1"/>
+    <material name="bin_mat" rgba="0.3 0.3 0.32 1"/>
+    <material name="mat_red" rgba="0.72 0.13 0.13 1"/>
+    <material name="mat_green" rgba="0.1 0.62 0.16 1"/>
+    <material name="mat_blue" rgba="0.13 0.27 0.76 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="fill_light" pos="0.6 -0.9 0.9" dir="-0.3 0.55 -0.8" type="directional" diffuse="0.55 0.55 0.55"/>
+    <light pos="0.2 -0.3 1.2" dir="0 0.242536 -0.970143" type="directional" diffuse="0.7 0.7 0.7"/>
+
+    <geom name="table" size="0.45 0.45 0.02" pos="0.15 -0.15 -0.02" type="box"
+          friction="0.05 0.02 0.001" material="desk"/>
+
+    <!-- 三个盒子（红/绿/蓝），位置沿用原场景 -->
+    <geom name="bin_red_floor" size="0.035 0.035 0.0025" pos="0.15 -0.235 0.0025" type="box"
+          friction="0.05 0.02 0.001" material="bin_mat"/>
+    <geom size="0.0025 0.035 0.005" pos="0.1175 -0.235 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_red"/>
+    <geom size="0.0025 0.035 0.005" pos="0.1825 -0.235 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_red"/>
+    <geom size="0.035 0.0025 0.005" pos="0.15 -0.2675 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_red"/>
+    <geom size="0.035 0.0025 0.005" pos="0.15 -0.2025 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_red"/>
+
+    <geom name="bin_green_floor" size="0.035 0.035 0.0025" pos="0.225 -0.235 0.0025" type="box"
+          friction="0.05 0.02 0.001" material="bin_mat"/>
+    <geom size="0.0025 0.035 0.005" pos="0.1925 -0.235 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_green"/>
+    <geom size="0.0025 0.035 0.005" pos="0.2575 -0.235 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_green"/>
+    <geom size="0.035 0.0025 0.005" pos="0.225 -0.2675 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_green"/>
+    <geom size="0.035 0.0025 0.005" pos="0.225 -0.2025 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_green"/>
+
+    <geom name="bin_blue_floor" size="0.035 0.035 0.0025" pos="0.3 -0.235 0.0025" type="box"
+          friction="0.05 0.02 0.001" material="bin_mat"/>
+    <geom size="0.0025 0.035 0.005" pos="0.2675 -0.235 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_blue"/>
+    <geom size="0.0025 0.035 0.005" pos="0.3325 -0.235 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_blue"/>
+    <geom size="0.035 0.0025 0.005" pos="0.3 -0.2675 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_blue"/>
+    <geom size="0.035 0.0025 0.005" pos="0.3 -0.2025 0.0075" type="box" friction="0.8 0.02 0.001" material="mat_blue"/>
+
+    <camera name="top" pos="0.24 -0.15 0.55" fovy="45"/>
+    <camera name="front" quat="0.876328 0.471303 -0.0471823 -0.0877295" pos="0.115 -0.575 0.355" fovy="58"/>
+
+    <body name="block_red" pos="0.13 -0.06 0.015">
+      <joint name="block_red_free" type="free"/>
+      <geom name="block_red_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_red"/>
+    </body>
+    <body name="block_green" pos="0.22 -0.06 0.015">
+      <joint name="block_green_free" type="free"/>
+      <geom name="block_green_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_green"/>
+    </body>
+    <body name="block_blue" pos="0.31 -0.06 0.015">
+      <joint name="block_blue_free" type="free"/>
+      <geom name="block_blue_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_blue"/>
+    </body>
+  </worldbody>
+</mujoco>

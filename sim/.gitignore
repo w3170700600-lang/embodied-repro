@@ -1,0 +1,11 @@
+# 生成的产物
+out/
+*.mp4
+# Python
+__pycache__/
+*.pyc
+# Onshape 导出的半成品（MJCF 不引用）
+so101/assets/*.part
+
+# 策略服务日志
+*.log

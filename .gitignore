@@ -7,13 +7,22 @@ venv/
 .venv/
 
 # 数据与权重（体积原因不入库）
-*.npz
 *.safetensors
 *.pt
 *.pth
 *.ckpt
 data/*.parquet
 data/*.mp4
+*.npz
+
+# 例外：仿真世界模型的 rollouts 是复现训练的必要数据
+!sim/world_model/data/*.npz
+
+# 仿真引擎生成物
+sim/out/
+sim/MJMODEL.TXT
+sim/MUJOCO_LOG.TXT
+sim/**/*.part
 
 # 日志与临时文件
 *.log

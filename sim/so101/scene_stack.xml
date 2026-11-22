@@ -1,0 +1,48 @@
+<mujoco model="stack">
+  <!-- 官方 Menagerie SO-101：臂 + hinge 夹爪 + 手搓爪面碰撞 + kp998/forcerange±2.94 -->
+  <include file="so101_official_nocam.xml"/>
+
+  <!-- 离屏渲染缓冲：默认 480 高，采 512×512 图像必须放大 -->
+  <visual>
+    <global offwidth="1024" offheight="1024"/>
+  </visual>
+
+  <asset>
+    <material name="desk" rgba="0.16 0.16 0.17 1"/>
+    <material name="mat_red" rgba="0.72 0.13 0.13 1"/>
+    <material name="mat_green" rgba="0.1 0.62 0.16 1"/>
+    <material name="mat_blue" rgba="0.13 0.27 0.76 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="fill_light" pos="0.6 -0.9 0.9" dir="-0.3 0.55 -0.8" type="directional" diffuse="0.55 0.55 0.55"/>
+    <light pos="0.2 -0.3 1.2" dir="0 0.242536 -0.970143" type="directional" diffuse="0.7 0.7 0.7"/>
+
+    <geom name="table" size="0.45 0.45 0.02" pos="0.15 -0.15 -0.02" type="box"
+          friction="0.05 0.02 0.001" material="desk"/>
+
+    <!-- 堆叠任务：只留两块。没有盒子意味着工作区一直延伸到台面后缘，
+         夹爪张开时不会再撞到盒壁（原任务里 y<−0.17 必然失败就是这个原因）。 -->
+    <body name="block_red" pos="0.26 -0.16 0.015">
+      <joint name="block_red_free" type="free"/>
+      <geom name="block_red_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_red"/>
+    </body>
+    <body name="block_green" pos="0.26 -0.10 0.015">
+      <joint name="block_green_free" type="free"/>
+      <geom name="block_green_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_green"/>
+    </body>
+
+    <body name="block_blue" pos="0.31 -0.12 0.015">
+      <joint name="block_blue_free" type="free"/>
+      <geom name="block_blue_geom" size="0.015 0.015 0.015" type="box" condim="4"
+            friction="1.2 0.05 0.001" solref="0.004" mass="0.03" material="mat_blue"/>
+    </body>
+
+    <camera name="top" pos="0.24 -0.15 0.55" fovy="45"/>
+    <!-- 展示用机位：沿 front 的视线拉近到 0.33m，画面聚焦方块与夹爪 -->
+    <camera name="show" pos="0.324 -0.536 0.328" xyaxes="0.9904 0.1379 0 -0.0791 0.5681 0.8173" fovy="48"/>
+    <camera name="front" quat="0.876328 0.471303 -0.0471823 -0.0877295" pos="0.115 -0.575 0.355" fovy="58"/>
+  </worldbody>
+</mujoco>

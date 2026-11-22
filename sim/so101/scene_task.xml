@@ -1,0 +1,39 @@
+<mujoco model="so101_task">
+  <include file="so101_new_calib.xml" />
+
+  <visual>
+    <headlight diffuse="0.5 0.5 0.5" ambient="0.35 0.35 0.35" specular="0.05 0.05 0.05" />
+    <global azimuth="150" elevation="-18" />
+    <quality shadowsize="2048" />
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.4 0.45" rgb2="0.05 0.05 0.06"
+             width="512" height="3072" />
+    <texture type="2d" name="desk" builtin="flat" rgb1="0.12 0.12 0.13" width="512" height="512" />
+    <material name="desk" texture="desk" rgba="0.16 0.16 0.17 1" reflectance="0.05" />
+    <material name="bin_mat" rgba="0.30 0.30 0.32 1" />
+    <material name="cube_green" rgba="0.10 0.62 0.16 1" />
+  </asset>
+
+  <worldbody>
+    <light pos="0.2 -0.3 1.2" dir="0 0.25 -1" directional="true" diffuse="0.7 0.7 0.7" />
+    <light pos="-0.4 -0.6 0.8" dir="0.4 0.6 -1" directional="true" diffuse="0.25 0.25 0.28" />
+
+    <!-- 桌面：顶面正好在 z=0，与真机底座同高 -->
+    <geom name="table" type="box" pos="0.15 -0.15 -0.02"
+          size="0.45 0.45 0.02" material="desk" friction="0.9 0.02 0.001" />
+
+    <!-- 3cm 绿色方块：位置来自物理标定 -->
+    <body name="cube" pos="0.245 -0.195 0.015">
+      <freejoint name="cube_free" />
+      <geom name="cube_geom" type="box" size="0.015 0.015 0.015"
+            material="cube_green" friction="1.2 0.05 0.001" mass="0.03"
+            condim="4" solref="0.004 1" />
+    </body>
+
+    <!-- 斜俯视：物块、分类盒、机械臂同时在画面内 -->
+    <camera name="front" pos="0.1 -0.62 0.4"
+            xyaxes="0.955826 -0.293933 0.000000 0.188824 0.614029 0.766364" fovy="55" />
+  </worldbody>
+</mujoco>
