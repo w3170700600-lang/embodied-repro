@@ -1,6 +1,8 @@
 # 生成的产物
 out/
 *.mp4
+# 评测展示视频有意入库（README 内嵌对照），例外
+!eval_videos/*.mp4
 # Python
 __pycache__/
 *.pyc
